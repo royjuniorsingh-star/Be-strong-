@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>You Are a Rare Gem 💎</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #1b1e3c, #0a0c1d);
+    font-family: 'Georgia', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    color: #e8e9ff;
+  }
+
+  .page {
+    display: none;
+    max-width: 900px;
+    padding: 40px 35px;
+    animation: fadeIn 3s ease;
+    z-index: 2;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  h1 {
+    font-size: 3em;
+    margin-bottom: 28px;
+    color: #9aa5ff;
+    text-shadow: 0 0 22px rgba(154,165,255,0.8);
+  }
+
+  p {
+    font-size: 1.55em;
+    line-height: 1.9;
+    margin-bottom: 26px;
+  }
+
+  .btn {
+    margin-top: 45px;
+    padding: 16px 44px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(135deg, #8e9cff, #cdb4ff);
+    color: #0a0c1d;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(142,156,255,0.6);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 45px rgba(142,156,255,0.9);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .spark {
+    position: absolute;
+    font-size: 1.8em;
+    opacity: 0.7;
+    animation: floatUp 13s linear forwards;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(110vh); opacity: 0; }
+    to { transform: translateY(-140px); opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Ridene Nour 💎</h1>
+  <p>
+    I want you to hear this clearly,  
+    especially on days when things feel heavy.
+  </p>
+  <p>
+    You are rare.  
+    Not because you’re perfect —  
+    but because of your heart, your depth,  
+    and the way you keep going even when it’s hard.
+  </p>
+  <button class="btn" onclick="go(2)">Read more</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>You will get through this 🤍</h1>
+
+  <p>
+    Life has its seasons,  
+    and this one may feel slow or heavy —  
+    but it does not define you.
+  </p>
+
+  <p>
+    You have the strength to get through everything  
+    that comes your way,  
+    even on days when you don’t feel strong.
+  </p>
+
+  <p>
+    And you are not alone in this journey of life.  
+    You don’t have to carry everything by yourself.
+  </p>
+
+  <p>
+    One step at a time.  
+    You are doing better than you think.
+  </p>
+</div>
+
+<script>
+  function go(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    sparks();
+  }
+
+  function sparks() {
+    for (let i = 0; i < 10; i++) {
+      const s = document.createElement("div");
+      s.className = "spark";
+      s.textContent = "✨";
+      s.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 13000);
+    }
+  }
+
+  setInterval(sparks, 2600);
+</script>
+
+</body>
+</html>
